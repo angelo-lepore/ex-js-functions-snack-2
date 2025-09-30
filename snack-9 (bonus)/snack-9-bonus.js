@@ -2,3 +2,19 @@
 Scrivi una funzione sequenzaOperazioni che accetta un array di operazioni (funzioni) e un tempo di intervallo.
 
 Ogni operazione deve essere eseguita in sequenza con un ritardo uguale al tempo di intervallo. */
+
+const operazioni = [
+  () => console.log("Operazione 1"),
+  () => console.log("Operazione 2"),
+  () => console.log("Operazione 3"),
+];
+
+function sequenzaOperazioni(operazioni, intervallo) {
+  operazioni.forEach((operazione, index) => {
+    setTimeout(() => {
+      operazione();
+    }, intervallo * index);
+  });
+}
+
+sequenzaOperazioni(operazioni, 3000);

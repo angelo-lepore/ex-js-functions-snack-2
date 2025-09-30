@@ -4,13 +4,14 @@ con un intervallo di 1 secondo tra ogni numero.
 Quando arriva a 0, stampa "Tempo scaduto!" e interrompe il timer. */
 
 function contoAllaRovescia(number) {
-  let counter = number + 1;
+  let counter = number;
   const intervallo = setInterval(() => {
-    counter--;
-    console.log(counter);
-    if (counter <= 0) {
-      clearInterval(intervallo);
+    if (counter > 0) {
+      console.log(counter);
+      counter--;
+    } else {
       console.log("Tempo scaduto!");
+      clearInterval(intervallo);
     }
   }, 1000);
 }
